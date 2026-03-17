@@ -1,0 +1,130 @@
+{
+  "projectType": "saas",
+  "projectName": "Heirloom",
+  "projectDescription": "A Bitcoin-native inheritance protocol on Stacks that lets vault owners lock sBTC and USDCx, designate heirs with percentage splits, and automate trustless asset distribution via a heartbeat-based liveness mechanism.",
+  "theme": "willow",
+  "primaryColor": "#8fc319",
+  "lightColor": "#293906",
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Overview",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "how-it-works",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/vault-lifecycle",
+              "concepts/heartbeat",
+              "concepts/heirs-and-splits",
+              "concepts/guardian-system",
+              "concepts/supported-assets"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "User Guide",
+        "groups": [
+          {
+            "group": "Vault Owners",
+            "pages": [
+              "guides/create-vault",
+              "guides/deposit-assets",
+              "guides/manage-heirs",
+              "guides/send-heartbeat",
+              "guides/emergency-withdraw"
+            ]
+          },
+          {
+            "group": "Heirs",
+            "pages": [
+              "guides/claim-inheritance",
+              "guides/check-vault-status"
+            ]
+          },
+          {
+            "group": "Guardians",
+            "pages": [
+              "guides/guardian-pause"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Smart Contract",
+        "groups": [
+          {
+            "group": "Reference",
+            "pages": [
+              "contract/overview",
+              "contract/public-functions",
+              "contract/read-only-functions",
+              "contract/error-codes",
+              "contract/data-model"
+            ]
+          },
+          {
+            "group": "Development",
+            "pages": [
+              "contract/testing",
+              "contract/deployment",
+              "contract/security"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Frontend",
+        "groups": [
+          {
+            "group": "Setup",
+            "pages": [
+              "frontend/overview",
+              "frontend/environment-variables",
+              "frontend/wallet-connection"
+            ]
+          },
+          {
+            "group": "Architecture",
+            "pages": [
+              "frontend/project-structure",
+              "frontend/contract-integration"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Heartbeat-based liveness detection — vault state determined by owner's periodic on-chain activity",
+    "Multi-asset vaults — lock both sBTC (Bitcoin-backed) and USDCx (dollar-stable) in a single vault",
+    "Up to 10 heirs with configurable percentage splits in basis points",
+    "Guardian system — optional trusted address that can extend the grace period once by 30 days",
+    "Emergency withdrawal — owner can reclaim all assets at any time before distribution",
+    "Updateable beneficiaries — change heirs and splits while vault is active",
+    "Computed vault state — never stale, derived from block timestamps on every read",
+    "Trustless and non-custodial — no lawyers, custodians, or seed phrase sharing required"
+  ],
+  "publicApiSurface": [
+    "create-vault(heartbeat-interval, grace-period, heirs-data, guardian)",
+    "deposit-sbtc(amount)",
+    "deposit-usdcx(amount)",
+    "heartbeat()",
+    "claim(vault-owner)",
+    "emergency-withdraw()",
+    "guardian-pause(vault-owner)",
+    "update-heirs(new-heirs)",
+    "get-vault-status(owner)",
+    "get-heir-info(owner, heir)",
+    "get-heir-list(owner)"
+  ]
+}
